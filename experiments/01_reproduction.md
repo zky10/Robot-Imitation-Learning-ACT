@@ -114,7 +114,7 @@ python3 record_sim_episodes.py \
 ```
 
 ### Step 3 — Visualize Demonstrations
-<video controls src="../figures/episode0h264.mp4" title="Title"></video>
+具体视频见 "../figures/episode0h264.mp4" 
 ### Step 4 — Train ACT
 ```python
 python3 imitate_episodes.py \
@@ -139,7 +139,7 @@ python3 imitate_episodes.py \
 --num_epochs 2000  --lr 1e-5 \
 --seed 0
 ```
-<video controls src="../figures/episode_0_video_h264-1.mp4" title="Title"></video>
+Roll out视频见"../figures/episode_0_video_h264-1.mp4" 
 
 | Metric             |            Result |
 | ------------------ | ----------------: |

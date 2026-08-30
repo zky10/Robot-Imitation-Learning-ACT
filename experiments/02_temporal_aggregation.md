@@ -58,7 +58,7 @@
 | Reward ≥ 4     |                    84% |                     92% |
 
 ### 3.2 Rollout 视频
-<video controls src="../figures/episode_0_video_h264-2.mp4" title="Title"></video>
+见 "../figures/episode_0_video_h264-2.mp4" 
 
 ## 4. 结果分析
 ### 4.1 Success Rate
@@ -77,7 +77,7 @@ Success Rate 从 84% 提升至 92%，提高了 8 个百分点。
 在观察 rollout 视频的过程中发现，Temporal Aggregation
 虽然提高了程序统计的 Success Rate，但仍存在一些明显的失败案例。
 其中一个较为典型的失败模式出现在双臂交接阶段：
-<video controls src="../figures/episode_1_video_h264.mp4" title="Title"></video>
+具体详见 "../figures/episode_1_video_h264.mp4" 
 
 >右侧机械臂在向左侧机械臂交接 cube 时，交接位置存在偏高的现象，
 导致左侧机械臂无法稳定接住 cube，最终出现掉落。
