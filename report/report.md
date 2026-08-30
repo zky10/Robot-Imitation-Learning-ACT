@@ -1,6 +1,6 @@
 # 基于 ACT 的机器人模仿学习策略探索
 
-> TODO: 本报告目前仅包含结构骨架。后续根据阅读、代码分析和实验结果逐步补充内容。
+> 本报告包含选题原因，资料梳理，学习目标，个人认识，后续计划。具体理解梳理，代码复现实验详见 notes/experiments
 
 ## 1. 选题背景与研究问题
 
@@ -21,7 +21,7 @@
 我希望在有限的五天内，不停留在具身智能的大概念层面，而是选择一个具体的机器人策略学习方法深入理解。ACT 位于模仿学习和机器人策略学习的交叉位置，同时使用 Transformer 和 Action Chunking，因此既能让我理解 policy learning，也能和我之前接触的 LeRobot 建立联系。
 
 ### 1.5 ACT 在具身智能系统中的作用
-
+```
 机器人要完成任务
         ↓
    Manipulation
@@ -41,7 +41,7 @@
         ↓
    Transformer + Action Chunking
    （ACT内部的核心技术）
-
+```
 ---
 ACT是一个经典的策略baseline，负责学习“根据当前观察应该采取什么动作”的策略。
 
@@ -80,13 +80,9 @@ Embodied-AI-Guide中指出机器人学习并不是单一方向，而是一条从
 学习重点：
 
 - Robot Learning 的基本问题是什么？
-- 机器人学习与传统控制/规划有什么区别？
 - 什么是 robot policy？
 - RL 和 IL 分别如何让机器人获得策略？
 - 为什么在机器人操作任务中可以通过数据学习策略？
-
-本阶段暂不深入强化学习的数学推导，
-重点建立 Robot Learning → Policy Learning 的整体认识。
 
 完成本阶段后，希望能够回答：
 
@@ -127,31 +123,7 @@ https://www.lamda.nju.edu.cn/xut/Imitation_Learning.pdf
 
 > 如何从专家示范数据中学习一个能够执行机器人任务的 Policy？
 
-### 2.4 Robot Policy
-
-Policy 是连接 Robot Learning、Imitation Learning 与 ACT 的核心概念。
-
-学习重点：
-
-- 什么是 Policy？
-- Policy 的输入是什么？
-- Policy 的输出是什么？
-- 如何从 Expert Demonstration 学习 Policy？
-- ACT 中的 Policy 与普通 Behavior Cloning Policy 有什么联系和区别？
-
-希望最终形成如下理解：
-
-Observation / Robot State
-        ↓
-      Policy
-        ↓
-      Action
-
-在本项目中，ACT 可以进一步理解为一种用于学习机器人操作策略的具体方法
-
-### 2.5 ACT
-
-### 2.5 ACT
+### 2.4 ACT
 
 在完成 Robot Learning、Imitation Learning 和 Robot Policy
 的基础学习后，本项目选择 ACT（Action Chunking with Transformers）
@@ -161,7 +133,7 @@ Observation / Robot State
 
 1. ACT 原论文
    Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware
-   [论文链接]
+   https://arxiv.org/pdf/2304.13705
 
 2. ACT 官方代码
    https://github.com/tonyzhaozh/act
@@ -187,7 +159,7 @@ Observation / Robot State
 - ACT 与一般 Behavior Cloning 的关系是什么？
 
 最终希望建立：
-
+```
 Expert Demonstration
         ↓
 Imitation Learning
@@ -197,107 +169,42 @@ ACT Policy
 Action Chunk
         ↓
 Robot Manipulation
-
+```
 ---
 
-## 3. ACT 原理
+## 3. 实践与实验
 
-### 3.1 问题定义
+### 3.1 复现
 
-TODO
+完成 ACT 原理学习后，我基于官方代码仓库在 MuJoCo 仿真环境中进行了复现。由于当前不具备真实机器人硬件条件，本项目主要验证 ACT 在官方仿真环境中的训练与推理流程
+> 详细复现过程 → experiments/01_reproduction
+ 
+### 3.2 实验
+通过对照实验分析 Temporal Aggregation 对策略成功率、动作平滑性及失败模式的影响。
 
-### 3.2 输入与输出
+> 详细实验过程 → experiments/02_temporal_aggregation
 
-TODO
+## 4. 总结与后续计划
 
-### 3.3 整体架构
+### 4.1 本次学习得到的认识
 
-TODO
+五天的集中学习让我第一次完整经历了基础学习 → 论文精读 → 代码复现 → 实验探究的过程，也让我对 Robot Learning 和科研有了更具体的认识。
 
-### 3.4 Transformer 在 ACT 中的作用
+我逐渐认识到，科研并不是一次性解决一个大问题，而是从具体问题出发，提出想法并通过实验验证，在结果中发现新的问题，再不断迭代的过程。同时，本次实践也让我更加认识到数据的重要性：高质量的示范数据、模型、训练和评估，每一个环节都可能影响最终效果。
 
-TODO
+### 4.2 ACT 的局限
 
-### 3.5 Action Chunking
+ACT 更适合完成目标明确的单一操作任务。虽然 Action Chunking 能够预测连续动作，但其核心仍是从 observation 到 action 的策略学习，并不具备真正的高层任务规划能力。
 
-TODO
+同时，ACT 的错误恢复能力有限。当执行过程中出现失败或环境发生变化时，它难以重新规划并调整后续行为。
 
-### 3.6 Training
+因此，对于复杂的长程任务，仅依靠 ACT 这样的底层策略仍然存在局限。
 
-TODO
+### 4.3 后续计划
 
-### 3.7 Inference
+后续首先需要继续补充 Transformer、时序建模等基础知识，并深入阅读 ACT 的代码实现，加深对模型和训练过程的理解。
 
-TODO
+同时，希望通过更多的实验与论文阅读培养发现问题、思考问题和解决问题的能力。
 
----
-
-## 4. 实践与实验
-
-### 4.1 实验目标
-
-TODO
-
-### 4.2 实验环境
-
-TODO
-
-### 4.3 数据与代码
-
-TODO
-
-### 4.4 实验过程
-
-TODO
-
-### 4.5 实验结果
-
-TODO: 当前尚未进行实验，不填写结果。
-
-### 4.6 结果分析
-
-TODO: 当前尚未进行实验，不填写分析。
-
----
-
-## 5. 学习过程中的个人认识与问题
-
-### 5.1 对 Robot Policy 的理解
-
-TODO
-
-### 5.2 对 Imitation Learning 的理解
-
-TODO
-
-### 5.3 对 ACT 的理解
-
-TODO
-
-### 5.4 学习过程中遇到的问题
-
-TODO
-
-### 5.5 当前仍然存在的问题
-
-TODO
-
----
-
-## 6. 总结与后续计划
-
-### 6.1 本次学习得到的认识
-
-TODO
-
-### 6.2 ACT 的局限
-
-TODO
-
-### 6.3 后续研究计划
-
-TODO
-
-### 6.4 从 Robot Learning 到 VLA
-
-TODO
+长期来看，希望进一步探索长程机器人任务中的规划与策略学习，例如结合高层规划或 VLA 等方法，并最终将所学习的方法应用到真实机器人场景中，解决实际的机器人操作与服务问题。
+>从“让机器人学会一个动作”，进一步走向“让机器人理解并完成一个任务”

@@ -1,6 +1,6 @@
 # Robot Imitation Learning with ACT
 
-Exploring robot imitation learning and policy learning through ACT (Action Chunking with Transformers).
+>Exploring robot imitation learning and policy learning through ACT (Action Chunking with Transformers).
 
 ## 1. 项目动机
 
@@ -32,11 +32,11 @@ Imitation Learning
         ↓
 Policy Learning
         ↓
-ACT
+       ACT
         ↓
 Transformer + Action Chunking
         ↓
-Code / Experiments
+    Experiments
         ↓
 Analysis & Reflection
 ```
@@ -44,60 +44,10 @@ Analysis & Reflection
 ## 4. 项目结构
 
 - `README.md`：项目首页，说明项目动机、研究问题、研究主线和当前进度。
-- `report/`：最终报告，用于整理完整学习过程、实验记录和分析。
-- `notes/`：学习笔记，用于记录核心概念、阅读资料和暂时没有搞懂的问题。
-- `experiments/`：实验记录，用于保存每次实验的问题、配置、结果和分析。
-- `code/`：代码阅读记录、实验代码、自己修改的代码和最小可运行示例。
-- `figures/`：项目中使用的图片，例如 pipeline 图、ACT 架构图、数据流程图和实验结果图。
-- `references/`：参考资料，包括论文、文档、教程和相关项目链接。
-
-## 5. 当前进度
-
-- [ ] 理解 Robot Learning
-- [ ] 理解 Imitation Learning
-- [ ] 理解 Robot Policy
-- [ ] 阅读 ACT 论文
-- [ ] 理解 ACT 整体架构
-- [ ] 理解 Transformer 在 ACT 中的作用
-- [ ] 理解 Action Chunking
-- [ ] 阅读 ACT 相关实现
-- [ ] 完成一个可复现实验
-- [ ] 分析实验结果
-- [ ] 完成项目报告
-- [ ] 整理并完善 GitHub 仓库
-
-## 6. 后续方向
-
-后续可能进一步探索 VLA（Vision-Language-Action），理解更通用的视觉语言条件机器人策略。
+- `report/`：最终报告，用于整理完整学习过程、个人心得，后续计划
+- `notes/`：学习笔记，用于记录核心概念。学习过程中发现的问题
+- `experiments/`：代码复现，实验记录
+- `figures/`：项目中使用的图片或者视频
 
 
-                 Embodied AI
-                      │
-                      ↓
-             Embodied-AI-Guide
-                      │
-                      ↓
-                Robot Learning
-                      │
-              ┌───────┴───────┐
-              ↓               ↓
-             RL              IL
-                              │
-                              ↓
-                    Imitation Learning
-                              │
-                              ↓
-                        Behavior Cloning
-                              │
-                              ↓
-                         Robot Policy
-                              │
-                              ↓
-                             ACT
-                              │
-                 ┌────────────┴───────────┐
-                 ↓                        ↓
-            ACT Paper                ACT Code
-                                          │
-                                          ↓
-                                      Experiments
+
